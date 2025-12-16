@@ -3,10 +3,19 @@ import { createRoot } from 'react-dom/client'
 //import './index.css'
 import { pokemonReducer } from './reducers/pokemons.jsx'
 import { Provider } from 'react-redux'
-import { legacy_createStore as createStore } from 'redux'
+import { applyMiddleware, compose, legacy_createStore as createStore } from 'redux'
+import { logger } from './middlewares/index.jsx'
 import App from './App.jsx'
 
-const store = createStore(pokemonReducer);
+const composedEnhancers = compose(
+  window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__(),
+  applyMiddleware(logger)
+);
+
+const store = createStore(
+  pokemonReducer, 
+  composedEnhancers
+);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
