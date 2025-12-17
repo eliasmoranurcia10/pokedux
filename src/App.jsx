@@ -1,19 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import './App.css';
 import {Col} from 'antd';
 import Searcher from './components/Searcher';
 import PokemonList from './components/PokemonList';
 import logo from './static/logo.svg';
-import getPokemon from './api';
+import { getPokemon } from './api';
+import { getPokemonWithDetails } from './actions';
+import { useDispatch, useSelector } from 'react-redux';
 
 function App() {
-
-  const [pokemons, setPokemons] = useState([]);
-
+  
+  const pokemons = useSelector(state => state.pokemons);
+  const dispatch = useDispatch();
+  
   useEffect(() => {
     const fetchPokemons = async () => {
       const pokemonsRes = await getPokemon();
-      setPokemons(pokemonsRes);
+      dispatch(getPokemonWithDetails(pokemonsRes));
     };
 
     fetchPokemons();
@@ -32,4 +35,5 @@ function App() {
   )
 }
 
-export default App
+
+export default App;
