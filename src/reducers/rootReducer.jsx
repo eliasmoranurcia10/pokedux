@@ -1,10 +1,8 @@
 import { combineReducers } from "redux";
-import { pokemonReducer } from "./pokemons";
-import { uiReducer } from "./ui";
+import dataReducer from '../slices/dataSlice';
 
 const rootReducer = combineReducers({
-    data: pokemonReducer,
-    ui: uiReducer,
+    data: dataReducer,
 });
 
 export default rootReducer;
