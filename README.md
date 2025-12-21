@@ -1,4 +1,6 @@
-# React + Vite
+# Link de Documentacion
+
+[Link del Proyecto en React Redux](https://www.notion.so/2ae18bcf48378018ad9fd626799323c4?v=2ae18bcf48378002b01d000c9b60dcc8&source=copy_link)
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
