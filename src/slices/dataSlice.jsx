@@ -1,11 +1,27 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { getPokemon, getPokemonDetails } from "../api";
+import { setLoading } from "./uiSlice";
 
 const initialState = {
     pokemons: []
 }
 
+export const fetchPokemonWithDetails = createAsyncThunk(
+    'data/fetchPokemonWithDetails',
+    async (_, {dispatch}) => {
+        dispatch(setLoading(true));
+
+        const pokemonsRes = await getPokemon();
+        const pokemonDetailed = await Promise.all(pokemonsRes.map(pokemon => 
+            getPokemonDetails(pokemon)
+        ));
+        dispatch(setPokemons(pokemonDetailed));
+        dispatch(setLoading(false));
+    }
+);
+
 export const dataSlice = createSlice({
-    name: data,
+    name: 'data',
     initialState,
     reducers: {
         setPokemons: (state, action) => {

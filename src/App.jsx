@@ -4,29 +4,19 @@ import {Col, Spin} from 'antd';
 import Searcher from './components/Searcher';
 import PokemonList from './components/PokemonList';
 import logo from './static/logo.svg';
-import { getPokemon } from './api';
-import { getPokemonWithDetails, setLoading } from './actions';
 import { shallowEqual, useDispatch, useSelector } from 'react-redux';
-import { getIn } from 'immutable';
+import { fetchPokemonWithDetails } from './slices/dataSlice';
 
 function App() {
   
-  const pokemons = useSelector((state) => getIn(state,['data','pokemons'], shallowEqual)).toJS();
-  const loading = useSelector((state) => getIn(state, ['ui','loading']));
+  const pokemons = useSelector((state) => state.data.pokemons, shallowEqual);
+    //getIn(state,['data','pokemons'], shallowEqual)).toJS();
+  const loading = useSelector((state) => state.ui.loading);
  
   const dispatch = useDispatch();
   
   useEffect(() => {
-    const fetchPokemons = async () => {
-      dispatch(setLoading(true));
-
-      const pokemonsRes = await getPokemon();
-      dispatch(getPokemonWithDetails(pokemonsRes));
-      
-      dispatch(setLoading(false));
-    };
-
-    fetchPokemons();
+    dispatch(fetchPokemonWithDetails());
   }, []);
 
   return (
